@@ -330,9 +330,43 @@ st.markdown(
 # ─────────────────────────────────────────────
 with st.sidebar:
     st.subheader("📚 หัวข้อทั้งหมด")
+
+    # ช่องค้นหาหัวข้อ FAQ
+    search_query = st.text_input(
+        "ค้นหาหัวข้อ",
+        placeholder="เช่น ราคา, สมัคร, คืนเงิน",
+        key="faq_search"
+    )
+
+    query = search_query.strip().casefold()
+
+    # ค้นหาจากชื่อหมวด คำถาม และ Keywords
     for name, rule in RULES.items():
-        if name not in SMALL_TALK:
-            st.button(f"{rule['icon']} {name}", key=f"side_{name}", on_click=send, args=(rule["question"],))
+        if name in SMALL_TALK:
+            continue
+
+        searchable_text = " ".join(
+            [name, rule["question"], *rule["keywords"]]
+        ).casefold()
+
+        if query in searchable_text:
+            st.button(
+                f"{rule['icon']} {name}",
+                key=f"side_{name}",
+                on_click=send,
+                args=(rule["question"],)
+            )
+
+    # แจ้งเตือนเมื่อไม่พบหัวข้อ
+    if not any(
+        name not in SMALL_TALK
+        and query in " ".join(
+            [name, rule["question"], *rule["keywords"]]
+        ).casefold()
+        for name, rule in RULES.items()
+    ):
+        st.caption("ไม่พบหัวข้อที่ตรงกับคำค้นหา")
+
     st.divider()
     st.button("🗑️ ล้างประวัติแชท", key="clear", on_click=new_chat)
 
