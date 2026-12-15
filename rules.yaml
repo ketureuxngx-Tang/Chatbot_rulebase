@@ -1,14 +1,53 @@
-# ฐานความรู้ของน้องบอท — แก้ไฟล์นี้ได้เลย ไม่ต้องแตะ app.py
-# keywords  : คำที่ใช้จับคำถาม
+# ฐานความรู้ของน้องบอท BAYCOMS — แก้ไฟล์นี้ได้เลย ไม่ต้องแตะ app.py
+# ข้อมูลมาจากเว็บไซต์ https://www.baycoms.com (ตรวจสอบล่าสุด 15 ธ.ค. 2569)
+#
+# keywords  : คำที่ใช้จับคำถาม (ใช้ภาษาไทยล้วนหรืออังกฤษล้วนต่อ 1 คำ อย่าผสมกันในคำเดียว)
+# question  : ประโยคที่ส่งเมื่อกดปุ่มหัวข้อ (ต้องมี keyword ของหมวดนั้นอยู่)
 # followups : หัวข้อที่แนะนำต่อ (ต้องสะกดตรงกับชื่อหมวด)
 # small_talk: คำทักทาย/ขอบคุณ ไม่ขึ้นในเมนู
 # quick     : ขึ้นเป็นปุ่มคำถามด่วน
-# cards     : แสดงการ์ดแพ็กเกจใต้คำตอบ
+# overview  : หมวดภาพรวม จะตอบก็ต่อเมื่อไม่มีหมวดเฉพาะเจาะจงกว่าตรงกับคำถาม
+# cards     : แสดงการ์ดใต้คำตอบ  services = การ์ดบริการ, stats = การ์ดตัวเลขผลงาน
 
-packages:
-  - {name: Basic, price: "299", note: ใช้งานส่วนตัว}
-  - {name: Pro, price: "599", note: ร้านค้าขนาดเล็ก}
-  - {name: Business, price: "1,290", note: ทีมและองค์กร}
+services:
+  - name: Consult & Design
+    icon: "🧭"
+    desc: ที่ปรึกษาและออกแบบโซลูชัน Cybersecurity แก้โจทย์ธุรกิจของคุณ
+    url: https://www.baycoms.com/consult_and_design
+  - name: Security Assessment
+    icon: "🔍"
+    desc: ประเมินความเสี่ยงและท่าทีด้านความปลอดภัย เพื่อเสริมการป้องกัน
+    url: https://www.baycoms.com/security_assessment
+  - name: Solution Delivery
+    icon: "🚀"
+    desc: ติดตั้งโซลูชันตรงเวลา ลดความเสี่ยง เพิ่มประสิทธิภาพ
+    url: https://www.baycoms.com/solution_delivery
+  - name: Solution Continuum
+    icon: "🔄"
+    desc: ดูแลเชิงรุก แก้ไขปัญหา และปรับจูนให้โซลูชันทำงานได้ดีต่อเนื่อง
+    url: https://www.baycoms.com/solution_continuum
+  - name: Managed Services
+    icon: "🛡️"
+    desc: ดูแลความปลอดภัยแบบ 24x7 ปกป้องข้อมูล ชื่อเสียง และผู้มีส่วนได้เสีย
+    url: https://www.baycoms.com/managed_services
+  - name: Augment Security Staff
+    icon: "👥"
+    desc: ผู้เชี่ยวชาญเสริมทีม เพิ่มประสิทธิภาพและความคุ้มค่าของการลงทุน
+    url: https://www.baycoms.com/augment_security_staff
+  - name: Knowledge Building
+    icon: "🎓"
+    desc: สร้างความตระหนักรู้ ความรู้ และทักษะด้าน Cybersecurity
+    url: https://www.baycoms.com/knowledge_building
+  - name: Vision GRC
+    icon: "📊"
+    desc: โซลูชันช่วยองค์กรบริหารความเสี่ยงและกำกับดูแลอย่างมั่นใจ
+    url: https://www.baycoms.com/contact
+
+stats:
+  - {value: "30 ปี", label: ประสบการณ์}
+  - {value: "1,000+", label: โครงการที่สำเร็จ}
+  - {value: "70+", label: ทีมเทคนิค}
+  - {value: "140M", label: ทุนจดทะเบียน}
 
 rules:
   ทักทาย:
@@ -16,109 +55,340 @@ rules:
     question: สวัสดี
     small_talk: true
     keywords: [สวัสดี, หวัดดี, ดีครับ, ดีค่ะ, hello, hi, hey]
-    answer: สวัสดีครับ 😊 มีอะไรให้น้องบอทช่วยไหมครับ?
+    answer: สวัสดีครับ 😊 อยากรู้เรื่อง BAYCOMS ด้านไหน ถามน้องบอทได้เลยครับ
 
-  ราคาและแพ็กเกจ:
-    icon: "💰"
-    question: ราคาเท่าไหร่
+  # ───────────── ภาพรวมบริษัท ─────────────
+  เกี่ยวกับ BAYCOMS:
+    icon: "🏢"
+    question: BAYCOMS คือบริษัทอะไร
     quick: true
-    cards: true
-    keywords: [ราคา, กี่บาท, แพ็กเกจ, แพคเกจ, ค่าบริการ, เท่าไหร่, เท่าไร, price, package]
-    answer: "**แพ็กเกจของเรา** (ราคาต่อเดือน)"
-    followups: [โปรโมชัน, สมัครใช้งาน, การชำระเงิน]
+    overview: true
+    cards: stats
+    keywords: [baycoms, bay computing, about us, about, เบย์, เบย์คอมพิวติ้ง, เกี่ยวกับบริษัท, บริษัท, ประวัติ, ก่อตั้ง, ทุนจดทะเบียน, คือใคร]
+    answer: |-
+      **Bay Computing Public Co., Ltd. (BAYCOMS)** หรือ บริษัท เบย์ คอมพิวติ้ง จำกัด (มหาชน) เป็นผู้ให้บริการด้าน **Cybersecurity และ Information Security มากว่า 30 ปี** 🛡️
+
+      ให้บริการครบวงจรตามความต้องการของแต่ละธุรกิจ ตั้งแต่ให้คำปรึกษา ออกแบบ วิเคราะห์ความเสี่ยง ติดตั้ง ดูแลรักษา เฝ้าระวังภัยคุกคามไซเบอร์ จัดหาผู้เชี่ยวชาญ ไปจนถึงถ่ายทอดความรู้ ด้วยแนวคิดให้บริการระดับพรีเมียมในราคาที่เข้าถึงได้
+
+      ปัจจุบันมีทีมงานกว่า 200 คน และเปลี่ยนสถานะเป็นบริษัทมหาชนจำกัดตั้งแต่ 14 กุมภาพันธ์ 2567 ([อ่านเพิ่มเติม](https://www.baycoms.com/about_us))
+    followups: [บริการทั้งหมด, ลูกค้าและอุตสาหกรรม, พันธมิตรและรางวัล]
+
+  วิสัยทัศน์และพันธกิจ:
+    icon: "🎯"
+    question: วิสัยทัศน์และพันธกิจของบริษัทคืออะไร
+    keywords: [วิสัยทัศน์, พันธกิจ, our vision, vision and mission, mission]
+    answer: |-
+      **🔭 วิสัยทัศน์**
+      เป็นผู้นำด้านการเสริมความพร้อม การป้องกัน และการตอบสนองต่อภัยคุกคามทางไซเบอร์ให้กับภาคธุรกิจและภาครัฐ ทั้งในและต่างประเทศ เพื่อเสริมความมั่นคงของระบบเศรษฐกิจและสังคม
+
+      **🚩 พันธกิจ**
+      ให้บริการที่ปรึกษา ออกแบบระบบ พัฒนากระบวนการ และปฏิบัติการ ครอบคลุมการเตรียมความพร้อม การป้องกัน และการรับมือภัยคุกคามไซเบอร์ อย่างมืออาชีพและได้มาตรฐานสูง เพื่อให้ลูกค้าบรรลุเป้าหมายองค์กรได้อย่างปลอดภัยและต่อเนื่อง
+    followups: [เกี่ยวกับ BAYCOMS, บริการทั้งหมด]
+
+  ลูกค้าและอุตสาหกรรม:
+    icon: "🤝"
+    question: ลูกค้าของ BAYCOMS มีกลุ่มไหนบ้าง
+    keywords: [ลูกค้า, อุตสาหกรรม, ธนาคาร, การเงิน, สาธารณสุข, โรงพยาบาล, โทรคมนาคม, ภาครัฐ, รัฐวิสาหกิจ, ธุรกิจขนาด, customer, client, industry, healthcare, telecom, government, sme]
+    answer: |-
+      BAYCOMS ได้รับความไว้วางใจจากธุรกิจหลากหลายอุตสาหกรรม เช่น **การเงิน, สาธารณสุข, โทรคมนาคม, หน่วยงานรัฐ และรัฐวิสาหกิจ**
+
+      เว็บไซต์ระบุว่าทำโครงการสำเร็จมากกว่า **1,000 โครงการ** และมีโซลูชันแบบครบวงจรที่ปรับให้เหมาะกับธุรกิจ**ทุกขนาด**
+    followups: [พันธมิตรและรางวัล, บริการทั้งหมด]
+
+  พันธมิตรและรางวัล:
+    icon: "🏆"
+    question: มีพันธมิตรและรางวัลอะไรบ้าง
+    keywords: [พันธมิตร, รางวัล, partner, award, ibm, fortinet, mitel, proofpoint, infoblox, opentext, quantum, pqc, be8, beryl, exclusive networks, reconix, ecop]
+    answer: |-
+      **🏆 รางวัลที่ได้รับ**
+
+      - **2025 IBM Quantum Innovation Award** จาก IBM
+      - **Growth Partner of the Year** จาก Proofpoint Protect Insights 2025 (สิงคโปร์)
+      - **Major Win** จาก Mitel รางวัลยอดขายสูงสุดในภูมิภาค APAC
+      - **Technical Excellence Badge** จาก Mitel และเป็น **Silver Partner** ของ Mitel
+
+      **🤝 ความร่วมมือ**
+
+      - ร่วมกับ **Beryl 8 Plus (BE8)** และบริษัทเทคโนโลยีชั้นนำอีกกว่า 6 แห่ง สร้าง Digital Transformation Ecosystem
+      - ร่วมงานกับ **IBM** (โซลูชัน PQC), **Fortinet**, **Infoblox**, **OpenText**, **Exclusive Networks** ในงานสัมมนาและกิจกรรมต่าง ๆ
+
+      ดูทั้งหมดที่ [Latest News](https://www.baycoms.com/news)
+    followups: [ข่าวล่าสุด, ลูกค้าและอุตสาหกรรม]
+
+  # ───────────── บริการ ─────────────
+  บริการทั้งหมด:
+    icon: "🧩"
+    question: มีบริการอะไรบ้าง
+    quick: true
+    overview: true
+    cards: services
+    keywords: [บริการทั้งหมด, บริการอะไรบ้าง, บริการของ, บริการ, รับทำอะไร, ทำอะไรได้บ้าง, our services, services, service]
+    answer: |-
+      **BAYCOMS ให้บริการ Cybersecurity แบบครบวงจร (End-to-End)** แบ่งเป็น 7 บริการหลัก และ Vision GRC กดดูรายละเอียดแต่ละบริการได้เลยครับ 👇
+    followups: [Managed Services, Security Assessment, ติดต่อ BAYCOMS]
+
+  Consult & Design:
+    icon: "🧭"
+    question: Consult & Design คืออะไร
+    keywords: [consult & design, consult, consulting, consultant, design, ที่ปรึกษา, ให้คำปรึกษา, ปรึกษา, ออกแบบ, กฎระเบียบ, ข้อกำหนด]
+    answer: |-
+      **🧭 Consult & Design** — ให้คำปรึกษาและออกแบบโซลูชัน เพื่อวางเส้นทางสู่ความพร้อมรับมือภัยไซเบอร์
+
+      - **Tailored Cybersecurity Solutions:** กลยุทธ์ความปลอดภัยที่ปรับให้เข้ากับโจทย์ของแต่ละธุรกิจ
+      - **Compliance Assurance:** ช่วยให้เป็นไปตามกฎระเบียบและมาตรฐาน ลดความเสี่ยงด้านกฎหมายและค่าปรับ
+      - **Streamlined & Optimized Process:** ช่วยวางกระบวนการและขั้นตอนด้านความปลอดภัยที่เหมาะกับองค์กร
+
+      [ดูรายละเอียดบนเว็บไซต์](https://www.baycoms.com/consult_and_design)
+    followups: [Security Assessment, ติดต่อ BAYCOMS]
+
+  Security Assessment:
+    icon: "🔍"
+    question: Security Assessment คืออะไร
+    keywords: [security assessment, assessment, vulnerability, pentest, penetration, ประเมิน, ประเมินความเสี่ยง, ช่องโหว่, เจาะระบบ, ตรวจสอบความปลอดภัย]
+    answer: |-
+      **🔍 Security Assessment** — เปลี่ยนช่องโหว่ให้เป็นแนวป้องกันที่แข็งแรง และลดความเสี่ยง
+
+      - **Proactive Risk Management:** ค้นหาช่องโหว่ก่อนที่ผู้โจมตีจะใช้ประโยชน์ได้
+      - **Cost Savings:** ลดความสูญเสียทางการเงินจากการถูกบุกรุก
+      - **Enhanced Security Posture:** เสริมมาตรการความปลอดภัย รองรับกฎระเบียบ และเพิ่มความเชื่อมั่นให้ผู้มีส่วนได้เสีย
+      - **Improve Business Continuity:** ยกระดับแผนความต่อเนื่องทางธุรกิจ
+
+      [ดูรายละเอียดบนเว็บไซต์](https://www.baycoms.com/security_assessment)
+    followups: [Solution Delivery, ติดต่อ BAYCOMS]
+
+  Solution Delivery:
+    icon: "🚀"
+    question: Solution Delivery คืออะไร
+    keywords: [solution delivery, delivery, implementation, implement, roi, ติดตั้ง, ติดตั้งระบบ, ส่งมอบ]
+    answer: |-
+      **🚀 Solution Delivery** — โซลูชันที่เน้นผลลัพธ์ เพื่อความทนทานสูงสุดพร้อม ROI ที่สมเหตุสมผล
+
+      - **Tailored Solutions:** คัดเลือกและปรับแต่งโซลูชันให้ใช้งานได้จริงและตรงความต้องการ
+      - **Outcome-Driven:** เน้นผลลัพธ์ที่วัดผลและคาดการณ์ได้
+      - **Seamless Operation:** ส่งมอบอย่างราบรื่น กระทบการทำงานประจำวันให้น้อยที่สุด
+      - **Sensible ROI:** ผลตอบแทนที่คาดการณ์และทำซ้ำได้
+
+      [ดูรายละเอียดบนเว็บไซต์](https://www.baycoms.com/solution_delivery)
+    followups: [Solution Continuum, ติดต่อ BAYCOMS]
+
+  Solution Continuum:
+    icon: "🔄"
+    question: Solution Continuum คืออะไร
+    keywords: [solution continuum, continuum, maintenance, บำรุงรักษา, ซ่อมบำรุง, ดูแลต่อเนื่อง]
+    answer: |-
+      **🔄 Solution Continuum** — ให้ธุรกิจปลอดภัยไม่สะดุด ด้วยการปรับปรุงและบำรุงรักษาอย่างต่อเนื่อง
+
+      - **Proactive Maintenance:** เฝ้าติดตามและวิเคราะห์เพื่อพบความเสี่ยงด้านประสิทธิภาพตั้งแต่เนิ่น ๆ
+      - **Continuous Improvement:** อัปเดตและประเมินสม่ำเสมอ เพื่อรับมือภัยคุกคามและช่องโหว่ใหม่ ๆ
+      - **Longer Solution Life Expectancy:** ยืดอายุการใช้งานของการลงทุนด้วยการหาปัญหาก่อนระบบล้มเหลว
+
+      [ดูรายละเอียดบนเว็บไซต์](https://www.baycoms.com/solution_continuum)
+    followups: [Managed Services, ติดต่อ BAYCOMS]
+
+  Managed Services:
+    icon: "🛡️"
+    question: Managed Services คืออะไร
+    keywords: [managed services, managed service, soc, 24x7, monitoring, เฝ้าระวัง, ดูแลระบบ, เฝ้าดูระบบ]
+    answer: |-
+      **🛡️ Managed Services** — ดูแลความปลอดภัยต่อเนื่องแบบ **24x7** ปกป้องข้อมูล ชื่อเสียง และผู้มีส่วนได้เสียที่สำคัญที่สุดขององค์กร
+
+      - **Proactive Threat Handling:** เฝ้าระวังกิจกรรมอย่างต่อเนื่อง ตรวจจับและลดภัยคุกคามก่อนจะลุกลาม
+      - **Access to Expertise:** เข้าถึงผู้เชี่ยวชาญที่มีประสบการณ์ ทั้งด้านการป้องกันและการตรวจจับ
+      - **Maximize Efficiency:** ลดภาระทรัพยากรภายในและต้นทุนการดำเนินงาน โดยไม่ลดระดับการป้องกัน
+
+      [ดูรายละเอียดบนเว็บไซต์](https://www.baycoms.com/managed_services)
+    followups: [Augment Security Staff, ติดต่อ BAYCOMS]
+
+  Augment Security Staff:
+    icon: "👥"
+    question: Augment Security Staff คืออะไร
+    keywords: [augment security staff, augment, secondment, outsource, เสริมทีม, ขอบุคลากร, บุคลากร, จ้างผู้เชี่ยวชาญ]
+    answer: |-
+      **👥 Augment Security Staff** — เพิ่มกำลังคนด้วยผู้เชี่ยวชาญตามต้องการ (Scale Your Workforce with On-Demand Expertise)
+
+      - **Expertise on Demand:** เข้าถึงผู้เชี่ยวชาญที่มีความรู้เฉพาะทางเพื่อแก้ปัญหาด้านความปลอดภัย
+      - **Scalability:** เพิ่มหรือลดทรัพยากรด้านความปลอดภัยให้ตรงกับความต้องการที่เปลี่ยนไป
+      - **Rapid Incident Response:** ทีมเฉพาะกิจช่วยให้ตอบสนองต่อภัยคุกคามได้รวดเร็วขึ้น
+
+      [ดูรายละเอียดบนเว็บไซต์](https://www.baycoms.com/augment_security_staff)
+    followups: [Knowledge Building, ติดต่อ BAYCOMS]
+
+  Knowledge Building:
+    icon: "🎓"
+    question: Knowledge Building คืออะไร
+    keywords: [knowledge building, enablement, awareness, training, อบรม, หลักสูตร, ตระหนักรู้, เรียนรู้]
+    answer: |-
+      **🎓 Knowledge Building** — สร้างความตระหนักรู้ ความรู้ และทักษะด้าน Cybersecurity ทั้งกับชุมชนและผู้มีส่วนได้เสีย
+
+      - **Improved Resiliency:** ช่วยให้ทีมรับมือภัยคุกคามได้เร็วขึ้นด้วยการแบ่งปันความรู้และแนวปฏิบัติที่ดี
+      - **Build Future-proof Resources:** ขยายความร่วมมือกับภายนอก เพื่อสร้างบุคลากรสำหรับอนาคต
+      - **Enhanced Community Collaboration:** ส่งเสริมการทำงานร่วมกันในระดับประเทศ เพื่อรับมือภัยไซเบอร์ได้เป็นหนึ่งเดียว
+      - **Stronger Compliance Achievement:** สร้างวัฒนธรรมการปฏิบัติตามกฎระเบียบ
+
+      [ดูรายละเอียดบนเว็บไซต์](https://www.baycoms.com/knowledge_building)
+    followups: [Knowledge Hub, BAYCOMS Cybersecurity Day]
+
+  Vision GRC:
+    icon: "📊"
+    question: Vision GRC คืออะไร
+    keywords: [vision grc, grc, governance]
+    answer: |-
+      **📊 Vision GRC** — โซลูชันที่ช่วยให้องค์กรบริหารความเสี่ยงได้สำเร็จ รับมือความท้าทายในโลกที่เปลี่ยนเร็ว และปรับตัวเพื่อบรรลุเป้าหมายได้อย่างมั่นใจ
+
+      สนใจรายละเอียดเพิ่มเติม ติดต่อทีมงานได้ที่ [Contact Us](https://www.baycoms.com/contact)
+    followups: [Consult & Design, ติดต่อ BAYCOMS]
+
+  ทำไมต้องลงทุน Cybersecurity:
+    icon: "📈"
+    question: ทำไมต้องลงทุนด้านความปลอดภัยไซเบอร์
+    keywords: [ทำไมต้องลงทุน, ลงทุนด้านความปลอดภัย, สถิติ, ความเสี่ยงไซเบอร์, invest cybersecurity]
+    answer: |-
+      ตามที่ BAYCOMS ระบุไว้บนเว็บไซต์
+
+      - **82%** ของโครงการ Digital Transformation ล้มเหลวเพราะมองข้ามเรื่อง Cybersecurity
+      - **58%** ของกรรมการบริษัทในการสำรวจมองว่า Cybersecurity เป็นความเสี่ยงทางธุรกิจ (ปี 2022 เพิ่มจาก 12% ในปี 2016)
+      - ความเสี่ยงจากมัลแวร์และการบุกรุก **สูงสุดถึง 98%** หลีกเลี่ยงได้ด้วยการปฏิบัติตามแนวปฏิบัติที่ดี
+
+      การลงทุนในบริการที่มีคุณภาพ ช่วยให้ทำงานในโลกดิจิทัลได้อย่างมั่นใจ พร้อมปกป้องข้อมูลและชื่อเสียงขององค์กร
+    followups: [บริการทั้งหมด, ติดต่อ BAYCOMS]
+
+  # ───────────── ข่าวและกิจกรรม ─────────────
+  ข่าวล่าสุด:
+    icon: "📰"
+    question: มีข่าวล่าสุดอะไรบ้าง
+    quick: true
+    keywords: [ข่าว, ข่าวสาร, ข่าวล่าสุด, กิจกรรม, news, latest news]
+    answer: |-
+      **📰 ข่าวล่าสุดจาก BAYCOMS**
+
+      - [BAYCOMS Cybersecurity Day 2026 — Trust in The Autonomous AI Era](https://www.baycoms.com/news_detail?id=58) จัดเมื่อ 10 ก.ย. 2569 พร้อมฉลองครบรอบ 30 ปี
+      - [ร่วมงานวันประปาวิวัฒน์ ประจำปี 2569](https://www.baycoms.com/news_detail?id=57) (20–21 ส.ค. 2569)
+      - [IT DAY & JOB FAIR 2026 มหาวิทยาลัยมหาสารคาม](https://www.baycoms.com/news_detail?id=56) (19 ส.ค. 2569)
+      - [สนับสนุน Informatics MSU Hackathon 2026](https://www.baycoms.com/news_detail?id=55)
+      - [ร่วมงาน RTAF Software Contest 2026 — AI & Quantum Showcase](https://www.baycoms.com/news_detail?id=54) (9 ก.ค. 2569)
+      - [BAYCOMS x IBM ในงาน DUGA — โซลูชัน PQC](https://www.baycoms.com/news_detail?id=53)
+
+      ดูข่าวทั้งหมดที่ [Latest News](https://www.baycoms.com/news)
+    followups: [BAYCOMS Cybersecurity Day, พันธมิตรและรางวัล]
+
+  BAYCOMS Cybersecurity Day:
+    icon: "🎤"
+    question: งาน BAYCOMS Cybersecurity Day คืออะไร
+    keywords: [cybersecurity day, สัมมนา, อีเวนต์, อีเวนท์, งานสัมมนา]
+    answer: |-
+      **🎤 BAYCOMS Cybersecurity Day** คืองานสัมมนาประจำปีด้านความปลอดภัยไซเบอร์ที่ BAYCOMS จัดขึ้น
+
+      - **2026:** “Trust in The Autonomous AI Era” จัดเมื่อ 10 กันยายน 2569 ที่โรงแรมอีสติน แกรนด์ พญาไท พร้อมฉลองครบรอบ 30 ปี
+      - **2025:** “The AI-CYBER NEXUS: Innovation and security in the digital age”
+      - **2024:** “Cybersecurity Nirvana - Future of Human AI Collaboration” ที่โรงแรมอีสติน แกรนด์ พญาไท
+      - **2023:** “First Class Cybersecurity to Ensure Your Business Journey”
+
+      ติดตามการประกาศงานครั้งถัดไปได้ที่ [Latest News](https://www.baycoms.com/news)
+    followups: [ข่าวล่าสุด, Knowledge Building]
+
+  Knowledge Hub:
+    icon: "📚"
+    question: ขอดูบทความความรู้ของ BAYCOMS
+    keywords: [knowledge hub, บทความ, blog, article, ความรู้ด้าน]
+    answer: |-
+      บทความและสาระความรู้ด้าน Cybersecurity รวบรวมไว้ที่ **[Knowledge Hub](https://www.baycoms.com/blogskn)** บนเว็บไซต์ BAYCOMS ครับ 📚
+    followups: [Knowledge Building, ข่าวล่าสุด]
+
+  # ───────────── ข้อมูลติดต่อ ─────────────
+  ที่อยู่และแผนที่:
+    icon: "📍"
+    question: สำนักงานอยู่ที่ไหน
+    quick: true
+    keywords: [ที่อยู่, อยู่ที่ไหน, อยู่ไหน, แผนที่, สำนักงาน, ออฟฟิศ, ที่ตั้ง, เดินทาง, location, address, map, cosmo]
+    answer: |-
+      📍 **Bay Computing Public Co., Ltd.**
+
+      89 Cosmo Office Park ชั้น 6 ถนนป๊อปปูล่า (Popular Road) ต.บ้านใหม่ อ.ปากเกร็ด จ.นนทบุรี 11120
+
+      🗺️ [เปิดแผนที่ใน Google Maps](https://www.google.com/maps?q=13.911180887557189,100.55176462897647)
+    followups: [ติดต่อ BAYCOMS, เวลาทำการ]
+
+  ติดต่อ BAYCOMS:
+    icon: "📞"
+    question: ติดต่อ BAYCOMS ได้ยังไง
+    quick: true
+    keywords: [ติดต่อ, เบอร์, โทร, โทรศัพท์, แฟกซ์, fax, อีเมล, เจ้าหน้าที่, แอดมิน, email, contact, phone]
+    answer: |-
+      📞 โทร: **02-115-9956**
+
+      📠 แฟกซ์: **02-115-1629**
+
+      ✉️ อีเมล: **info@baycoms.com**
+
+      🌐 ฟอร์มติดต่อ: [www.baycoms.com/contact](https://www.baycoms.com/contact)
+
+      หรือกดปุ่ม **ส่งข้อความหาเจ้าหน้าที่** ด้านล่างได้เลยครับ
+    followups: [ที่อยู่และแผนที่, ราคาและใบเสนอราคา]
 
   เวลาทำการ:
     icon: "🕘"
     question: เปิดกี่โมง
-    quick: true
     keywords: [เวลาทำการ, เวลาเปิด, เปิดกี่โมง, ปิดกี่โมง, กี่โมง, เปิดไหม, วันหยุด, open]
-    answer: เปิดให้บริการทุกวัน **09:00 - 18:00 น.** ครับ
-    followups: [ติดต่อเจ้าหน้าที่, ที่อยู่]
-
-  ติดต่อเจ้าหน้าที่:
-    icon: "📞"
-    question: ติดต่อเจ้าหน้าที่
-    quick: true
-    keywords: [ติดต่อ, เบอร์, โทร, เจ้าหน้าที่, แอดมิน, อีเมล, แอดไลน์, ไอดีไลน์, line, email, contact]
+    # เว็บไซต์ยังไม่ระบุเวลาทำการ ถ้ามีเวลาจริงให้แก้ข้อความด้านล่างได้เลย
     answer: |-
-      📞 โทร: **02-123-4567**
+      เว็บไซต์ BAYCOMS ยังไม่ได้ระบุเวลาทำการครับ 🙏
 
-      💬 LINE: **@helpbot**
+      สอบถามเวลาที่สะดวกได้ที่โทร **02-115-9956** หรืออีเมล **info@baycoms.com**
+    followups: [ติดต่อ BAYCOMS, ที่อยู่และแผนที่]
 
-      ✉️ อีเมล: **apirak.gatruang@baycoms.com**
-
-      หรือกดปุ่ม **ส่งข้อความหาเจ้าหน้าที่** ด้านล่างครับ
-    followups: [เวลาทำการ, ที่อยู่]
-
-  สมัครใช้งาน:
-    icon: "📝"
-    question: สมัครยังไง
+  ราคาและใบเสนอราคา:
+    icon: "💰"
+    question: ขอใบเสนอราคาได้ไหม
     quick: true
-    keywords: [สมัคร, สมัครสมาชิก, ลงทะเบียน, เปิดบัญชี, register, sign up, signup]
+    keywords: [ราคา, กี่บาท, ค่าบริการ, ค่าใช้จ่าย, ใบเสนอราคา, เสนอราคา, เท่าไหร่, เท่าไร, quotation, quote, price, pricing, cost]
     answer: |-
-      1. กดปุ่ม **สมัครสมาชิก** บนเว็บไซต์
-      2. กรอกอีเมลและตั้งรหัสผ่าน
-      3. ยืนยันอีเมล
-      4. เลือกแพ็กเกจแล้วเริ่มใช้งานได้เลยครับ
-    followups: [ราคาและแพ็กเกจ, โปรโมชัน]
+      เว็บไซต์ไม่ได้แสดงราคาบริการครับ เพราะ BAYCOMS ออกแบบโซลูชันให้เหมาะกับความต้องการของแต่ละองค์กร
 
-  การชำระเงิน:
-    icon: "💳"
-    question: จ่ายเงินยังไง
-    quick: true
-    keywords: [ชำระ, ชำระเงิน, จ่าย, จ่ายเงิน, โอน, โอนเงิน, บัตรเครดิต, พร้อมเพย์, payment, pay]
-    answer: รองรับ **พร้อมเพย์**, **โอนผ่านธนาคาร** และ **บัตรเครดิต/เดบิต** ครับ
-    followups: [ใบเสร็จ, ยกเลิกและคืนเงิน]
+      ถ้าต้องการใบเสนอราคาหรืออยากปรึกษาก่อน ติดต่อได้ที่
 
-  ใบเสร็จ:
-    icon: "🧾"
-    question: ขอใบเสร็จ
-    keywords: [ใบเสร็จ, ใบเสร็จรับเงิน, ใบกำกับ, ใบกำกับภาษี, invoice, receipt]
-    answer: ดาวน์โหลดใบเสร็จได้ที่เมนู **บัญชีของฉัน > ประวัติการชำระเงิน** ครับ ถ้าต้องการใบกำกับภาษีเต็มรูป กรุณาแจ้งเจ้าหน้าที่
-    followups: [ติดต่อเจ้าหน้าที่]
+      - 📞 **02-115-9956**
+      - ✉️ **info@baycoms.com**
+      - 🌐 [ฟอร์ม Contact Us](https://www.baycoms.com/contact)
+    followups: [ติดต่อ BAYCOMS, บริการทั้งหมด]
 
-  โปรโมชัน:
-    icon: "🎁"
-    question: มีโปรโมชันไหม
-    quick: true
-    keywords: [โปรโมชัน, โปรโมชั่น, ส่วนลด, ลดราคา, มีโปร, คูปอง, promotion, discount]
-    answer: 🎉 สมัครรายปีรับส่วนลด **2 เดือนฟรี** และสมาชิกใหม่ทดลองใช้ฟรี **14 วัน** ครับ
-    followups: [สมัครใช้งาน, ราคาและแพ็กเกจ]
-
-  ยกเลิกและคืนเงิน:
-    icon: "↩️"
-    question: ยกเลิกยังไง
-    keywords: [ยกเลิก, คืนเงิน, รีฟันด์, refund, cancel]
-    answer: ยกเลิกได้ที่ **บัญชีของฉัน > แพ็กเกจ > ยกเลิก** ได้ตลอดเวลา ส่วนการคืนเงินทำได้ภายใน **7 วัน** หลังชำระครับ
-    followups: [ติดต่อเจ้าหน้าที่]
-
-  ลืมรหัสผ่าน:
-    icon: "🔑"
-    question: ลืมรหัสผ่าน
-    keywords: [รหัสผ่าน, พาสเวิร์ด, ลืมรหัส, เข้าระบบไม่ได้, ล็อกอินไม่ได้, password, login]
-    answer: กด **ลืมรหัสผ่าน** ที่หน้าเข้าสู่ระบบ แล้วเช็กลิงก์รีเซ็ตในอีเมล (ดูในกล่องจดหมายขยะด้วยนะครับ)
-    followups: [แจ้งปัญหา, ติดต่อเจ้าหน้าที่]
-
-  แจ้งปัญหา:
-    icon: "🛠️"
-    question: ใช้งานไม่ได้
-    keywords: [ใช้งานไม่ได้, ใช้ไม่ได้, เข้าไม่ได้, ปัญหา, เว็บเสีย, ระบบเสีย, ค้าง, error, bug]
+  ร่วมงานกับเรา:
+    icon: "💼"
+    question: สมัครงานที่ BAYCOMS ได้ไหม
+    keywords: [สมัครงาน, ตำแหน่งงาน, รับสมัคร, ร่วมงานกับ, ฝึกงาน, สหกิจ, career, careers, job, jobs, internship, intern]
     answer: |-
-      ขออภัยในความไม่สะดวกครับ ลองตามนี้ก่อน
+      เว็บไซต์ยังไม่มีหน้าสมัครงานโดยเฉพาะครับ 🙏
 
-      1. รีเฟรชหน้าเว็บ
-      2. ล้างแคชเบราว์เซอร์
-      3. ลองเบราว์เซอร์อื่น
+      BAYCOMS เข้าร่วมงาน Job Fair ของมหาวิทยาลัยต่าง ๆ อยู่เป็นระยะ (เช่น IT DAY & JOB FAIR 2026 ที่ มหาวิทยาลัยมหาสารคาม) ติดตามได้ที่ [Latest News](https://www.baycoms.com/news) หรือสอบถามที่ **info@baycoms.com** / **02-115-9956**
+    followups: [ข่าวล่าสุด, ติดต่อ BAYCOMS]
 
-      ถ้ายังไม่หาย โทร **02-123-4567** ได้เลยครับ
-    followups: [ติดต่อเจ้าหน้าที่, ลืมรหัสผ่าน]
+  # ───────────── นโยบาย ─────────────
+  Corporate Compliance:
+    icon: "📜"
+    question: นโยบายองค์กรของ BAYCOMS มีอะไรบ้าง
+    keywords: [corporate compliance, compliance, นโยบาย, นโยบายองค์กร, จรรยาบรรณ, บรรษัทภิบาล, กำกับดูแลกิจการ, คอร์รัปชัน, ทุจริต, แจ้งเบาะแส, esg]
+    answer: |-
+      **📜 นโยบายและการกำกับดูแลกิจการของ BAYCOMS**
 
-  ที่อยู่:
-    icon: "📍"
-    question: ร้านอยู่ที่ไหน
-    keywords: [ที่อยู่, อยู่ที่ไหน, อยู่ไหน, แผนที่, สาขา, location, address]
-    answer: สำนักงานของเราอยู่ที่ **123 ถนนตัวอย่าง กรุงเทพฯ 10110** ครับ
-    followups: [เวลาทำการ, ติดต่อเจ้าหน้าที่]
+      - หลักจรรยาบรรณในการดำเนินธุรกิจ
+      - นโยบายความรับผิดชอบต่อสิ่งแวดล้อม สังคม และบรรษัทภิบาล
+      - นโยบายการลงทุนและการกำกับดูแลการดำเนินงานในบริษัทย่อยและบริษัทร่วม
+      - นโยบายการป้องกันความขัดแย้งทางผลประโยชน์
+      - นโยบายการป้องกันการใช้ข้อมูลภายใน
+      - นโยบายการบริหารความเสี่ยง
+      - นโยบายการต่อต้านการทุจริตคอร์รัปชัน
+      - นโยบายการกำกับดูแลกิจการที่ดี
+      - นโยบายการแจ้งเบาะแสเกี่ยวกับการกระทำผิด
+
+      ดาวน์โหลดเอกสารฉบับเต็มได้ที่ [Corporate Compliance](https://www.baycoms.com/corporate_compliance)
+    followups: [นโยบายความเป็นส่วนตัว, เกี่ยวกับ BAYCOMS]
+
+  นโยบายความเป็นส่วนตัว:
+    icon: "🔒"
+    question: นโยบายความเป็นส่วนตัวและคุกกี้
+    keywords: [นโยบายความเป็นส่วนตัว, ความเป็นส่วนตัว, ข้อมูลส่วนบุคคล, คุกกี้, privacy, cookie, cookies, pdpa]
+    answer: |-
+      อ่านนโยบายความเป็นส่วนตัวและการใช้คุกกี้ของเว็บไซต์ได้ที่ [Privacy Policy](https://www.baycoms.com/privacy_policy) ครับ 🔒
+    followups: [Corporate Compliance, ติดต่อ BAYCOMS]
 
   ขอบคุณ:
     icon: "🙏"
